@@ -1,12 +1,12 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="All Rights Reserved"
+license="Unlicense"
 
 [[mods]]
 modId="dream_flag_fix"
 version="${version}"
 displayName="Dream Flag Fix"
-description='''Companion fix for Deep Subconscious. Resets the stuck Hasattemptedtodream flag on every player login so sleep can roll the dream chance again.'''
+description='''Companion fix for Deep Subconscious. Resets the stuck Hasattemptedtodream flag on every player login and respawn so sleep can roll the dream chance again.'''
 authors="rebootless"
 
 [[dependencies.dream_flag_fix]]
