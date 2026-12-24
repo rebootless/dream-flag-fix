@@ -19,8 +19,10 @@ mkdir -p "$TOOLS"
 if [ ! -x "$JDK_DIR/bin/java" ] && [ ! -x "$JDK_DIR/Contents/Home/bin/java" ]; then
     echo ">> Downloading JDK 17"
     rm -rf "$JDK_DIR" && mkdir -p "$JDK_DIR"
-    curl -fL "https://api.adoptium.net/v3/binary/latest/17/ga/$os/$arch/jdk/hotspot/normal/eclipse" \
-        | tar -xz -C "$JDK_DIR" --strip-components=1
+    cos=$os; [ "$os" = mac ] && cos=macos
+    curl -fL -o "$TOOLS/jdk.tar.gz" "https://api.adoptium.net/v3/binary/latest/17/ga/$os/$arch/jdk/hotspot/normal/eclipse" \
+        || curl -fL -o "$TOOLS/jdk.tar.gz" "https://corretto.aws/downloads/latest/amazon-corretto-17-$arch-$cos-jdk.tar.gz"
+    tar -xzf "$TOOLS/jdk.tar.gz" -C "$JDK_DIR" --strip-components=1 && rm "$TOOLS/jdk.tar.gz"
 fi
 if [ -d "$JDK_DIR/Contents/Home" ]; then export JAVA_HOME="$PWD/$JDK_DIR/Contents/Home"; else export JAVA_HOME="$PWD/$JDK_DIR"; fi
 export PATH="$JAVA_HOME/bin:$PATH"
