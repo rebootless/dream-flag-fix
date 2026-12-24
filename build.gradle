@@ -1,62 +1,29 @@
 plugins {
-    id 'eclipse'
-    id 'idea'
-    id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
 version = project.mod_version
 group = 'dreamflagfix'
-base { archivesName = 'dream_flag_fix' }
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+base { archivesName = 'dream-flag-fix' }
 
 minecraft {
-    mappings channel: 'official', version: '1.20.1'
-    copyIdeResources = true
-    runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods { dream_flag_fix { source sourceSets.main } }
-        }
-        server {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods { dream_flag_fix { source sourceSets.main } }
-        }
-    }
-}
-
-repositories {
-    maven { url = 'https://maven.minecraftforge.net/' }
+    mappings channel: 'official', version: project.minecraft_version
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [version: version]
-    inputs.properties replaceProperties
-    filesMatching(['META-INF/mods.toml']) {
-        expand replaceProperties
-    }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand 'version': project.version }
 }
 
-jar {
-    manifest {
-        attributes(['Specification-Title'     : 'dream_flag_fix',
-                    'Specification-Vendor'    : 'dreamflagfix',
-                    'Specification-Version'   : '1',
-                    'Implementation-Title'    : project.name,
-                    'Implementation-Version'  : project.jar.archiveVersion,
-                    'Implementation-Vendor'   : 'dreamflagfix'])
-    }
-}
+// official mappings -> SRG names used by Forge at runtime
+jar.finalizedBy 'reobfJar'
 
 tasks.withType(JavaCompile).configureEach {
+    options.release = 17
     options.encoding = 'UTF-8'
 }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

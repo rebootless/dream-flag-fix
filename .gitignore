@@ -1,7 +1,9 @@
-.gradle/
 build/
+.gradle/
+.tools/
 run/
-out/
-*.iml
+*.class
+*.jar
+
 .idea/
-eclipse/
+.vscode/

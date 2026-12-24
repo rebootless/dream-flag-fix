@@ -4,4 +4,4 @@ pluginManagement {
         maven { url = 'https://maven.minecraftforge.net/' }
     }
 }
-rootProject.name = 'dream_flag_fix'
+rootProject.name = 'dream-flag-fix'
