@@ -32,7 +32,16 @@ public class DreamFlagFix {
 
     @SubscribeEvent
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        Player player = event.getEntity();
+        handle(event.getEntity());
+    }
+
+    // the mod's 10 min reset timer stays bound to the pre-death player entity
+    @SubscribeEvent
+    public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        handle(event.getEntity());
+    }
+
+    private static void handle(Player player) {
         if (player.level().isClientSide() || !(player instanceof ServerPlayer)) {
             return;
         }
